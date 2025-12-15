@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Worldwide Airline Routes – Graph Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Worldwide Airline Routes – Graph Analytics</h1>
+    <p class="subtitle">
+      Airports are nodes, routes are edges. Analyze BFS, DFS, clustering, centrality, and distances directly in the browser.
+    </p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <!-- Layout & labels -->
+      <div class="control-block">
+        <h3>Layout & Labels</h3>
+        <label for="chargeStrength">Node spacing:</label>
+        <input id="chargeStrength" type="range" min="-260" max="-40" value="-150" step="5" />
+        <span id="chargeValue">-150</span>
+        <br />
+        <label for="labelMode">Label mode:</label>
+        <select id="labelMode">
+          <option value="hubs">Major hubs only</option>
+          <option value="all">All labels</option>
+          <option value="none">No labels</option>
+        </select>
+      </div>
+
+      <!-- BFS / DFS -->
+      <div class="control-block">
+        <h3>BFS / DFS Traversal</h3>
+        <label for="startNode">Start airport:</label>
+        <select id="startNode">
+          <option value="">(auto pick hub)</option>
+        </select>
+        <br />
+        <button id="btnBFS">Run BFS</button>
+        <button id="btnDFS">Run DFS</button>
+        <label class="inline-label">
+          <input type="checkbox" id="chkAnimate" />
+          Animate traversal
+        </label>
+      </div>
+
+      <!-- Distance -->
+      <div class="control-block">
+        <h3>Distance & Shortest Path</h3>
+        <label for="fromSelect">From:</label>
+        <select id="fromSelect">
+          <option value="">-- select --</option>
+        </select>
+        <label for="toSelect">To:</label>
+        <select id="toSelect">
+          <option value="">-- select --</option>
+        </select>
+        <br />
+        <button id="btnShowDistance">Show Distance</button>
+        <button id="btnShortestPath">Shortest Path</button>
+        <p class="tiny-note">You can also click two airports on the graph to compute distance.</p>
+      </div>
+
+      <!-- Communities / Centrality / Theme / Export -->
+      <div class="control-block">
+        <h3>Communities & Centrality</h3>
+        <button id="btnCluster">Compute Clusters</button>
+        <button id="btnCentrality">Compute Centrality</button>
+        <br />
+        <label for="themeSelect">Theme:</label>
+        <select id="themeSelect">
+          <option value="space">Space Blue</option>
+          <option value="radar">Radar Green</option>
+          <option value="neon">Cyber Neon</option>
+          <option value="gold">Premium Gold</option>
+        </select>
+        <button id="btnExportSvg">Export SVG</button>
+      </div>
+    </section>
+
+    <section class="viz-wrapper">
+      <svg id="graph"></svg>
+      <aside class="sidebar">
+        <h2>Summary</h2>
+        <ul id="summaryList"></ul>
+
+        <h3>Top Hubs (Degree)</h3>
+        <ol id="hubList"></ol>
+
+        <h3>Traversal Result</h3>
+        <p id="traversalResult">Run BFS or DFS to see visit order.</p>
+
+        <h3>Selected Distance</h3>
+        <p id="distanceResult">Select or click two airports to see distance in miles.</p>
+
+        <h3>Clusters</h3>
+        <p id="clusterInfo">Click "Compute Clusters" to color communities.</p>
+
+        <h3>Centrality (Top 8 by Betweenness)</h3>
+        <table id="centralityTable">
+          <thead>
+            <tr>
+              <th>Airport</th>
+              <th>Degree</th>
+              <th>Betweenness</th>
+              <th>Closeness</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <h3>Shortest Path</h3>
+        <p id="shortestPathResult">Use From / To + “Shortest Path” to highlight route.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project: Airline Graph Traversal, Clustering, Centrality & Distance (Web + Python Version)</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
